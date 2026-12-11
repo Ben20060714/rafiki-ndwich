@@ -11,7 +11,7 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.static(__dirname));
 
 const commandesFile = path.join(__dirname, 'commandes.json');
-const produitsAutorises = new Set(['Le Rafiki', 'Le Classique', 'Le Végétal']);
+const produitsAutorises = new Set(['sandwich gourmand', 'samoussa', 'La formule spéciale']);
 
 function nettoyer(value, max = 80) {
     return typeof value === 'string' ? value.trim().replace(/[<>]/g, '').slice(0, max) : '';
