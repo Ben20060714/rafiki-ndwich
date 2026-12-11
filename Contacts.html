@@ -11,7 +11,8 @@
 <body>
     <header class="site-header"><a class="brand" href="index.html"><img class="brand-mark" src="img/logo.jpeg"
                 alt="">PAX<span>'</span>ORIA</a>
-        <nav><a href="index.html">Accueil</a><a href="menu.html">Le menu</a><a aria-current="page"
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button>
+        <nav id="site-nav"><a href="index.html">Accueil</a><a href="menu.html">Le menu</a><a aria-current="page"
                 href="Contacts.html">L'équipe</a></nav>
     </header>
     <main class="container">
@@ -44,6 +45,12 @@
         </section>
     </main>
     <footer class="site-footer"><span>© 2026 PAX'ORIA</span><strong>On vous attend.</strong></footer>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle'); const siteNav = document.querySelector('#site-nav');
+        menuToggle.addEventListener('click', () => { const ouvert = menuToggle.getAttribute('aria-expanded') === 'true'; menuToggle.setAttribute('aria-expanded', String(!ouvert)); siteNav.classList.toggle('is-open', !ouvert); });
+        siteNav.querySelectorAll('a').forEach((lien) => lien.addEventListener('click', () => { menuToggle.setAttribute('aria-expanded', 'false'); siteNav.classList.remove('is-open'); }));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menuToggle.setAttribute('aria-expanded', 'false'); siteNav.classList.remove('is-open'); } });
+    </script>
 </body>
 
 </html>

@@ -11,7 +11,8 @@
 <body>
     <header class="site-header"><a class="brand" href="index.html"><img class="brand-mark" src="img/logo.jpeg"
                 alt="">PAX<span>'</span>ORIA</a>
-        <nav><a href="index.html">Accueil</a><a aria-current="page" href="menu.html">Le menu</a><a
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true">☰</span><span>Menu</span></button>
+        <nav id="site-nav"><a href="index.html">Accueil</a><a aria-current="page" href="menu.html">Le menu</a><a
                 href="Contacts.html">L'équipe</a></nav>
     </header>
     <main class="container">
@@ -62,6 +63,12 @@
         </section>
     </main>
     <footer class="site-footer"><span>© 2026 PAX'ORIA</span><strong>Bon appétit !</strong></footer>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle'); const siteNav = document.querySelector('#site-nav');
+        menuToggle.addEventListener('click', () => { const ouvert = menuToggle.getAttribute('aria-expanded') === 'true'; menuToggle.setAttribute('aria-expanded', String(!ouvert)); siteNav.classList.toggle('is-open', !ouvert); });
+        siteNav.querySelectorAll('a').forEach((lien) => lien.addEventListener('click', () => { menuToggle.setAttribute('aria-expanded', 'false'); siteNav.classList.remove('is-open'); }));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menuToggle.setAttribute('aria-expanded', 'false'); siteNav.classList.remove('is-open'); } });
+    </script>
     <script>
         const panier = { produit: '', prix: 0, quantite: 0 }; const format = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' FC'; const resume = document.querySelector('#resume');
         function afficher() { document.querySelector('#quantite').textContent = panier.quantite; document.querySelector('#total').textContent = format(panier.prix * panier.quantite); resume.textContent = panier.quantite ? `${panier.quantite} × ${panier.produit}` : 'Aucun article pour le moment'; document.querySelectorAll('.dish').forEach(c => c.classList.toggle('selected', c.textContent.includes(panier.produit) && panier.quantite > 0)) }
